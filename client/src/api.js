@@ -1,5 +1,5 @@
 // api.js - helper for sending requests to the Express backend
-const API_URL = 'http://localhost:3000';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
 // Send a request to the backend; adds the login token automatically if the user is signed in
 export async function apiRequest(path, method = 'GET', body = null) {
