@@ -21,6 +21,9 @@ describe('Northern Byte Library - user journey', () => {
     cy.get('#email').type(email);
     cy.get('#password').type(password);
     cy.get('button[type="submit"]').click();
+
+    // Signing in is finished once the app leaves the Sign In page
+    cy.url().should('not.include', '/signin');
   });
 
   it('shows the list of books after signing in', () => {
@@ -28,8 +31,11 @@ describe('Northern Byte Library - user journey', () => {
     cy.get('#email').type(email);
     cy.get('#password').type(password);
     cy.get('button[type="submit"]').click();
+    cy.url().should('not.include', '/signin');
 
-    cy.visit('/books');
+    // Use the Books link in the navigation bar, like a real user
+    cy.contains('a', 'Books').click();
+    cy.url().should('include', '/books');
     cy.contains('The Hobbit').should('be.visible');
   });
 });
