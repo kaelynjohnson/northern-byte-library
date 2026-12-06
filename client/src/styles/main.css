@@ -1,0 +1,225 @@
+/* main.css - global styles for the Library app: soft cream background, dark bold green text */
+
+/* Color palette used throughout the site */
+:root {
+  --cream: #fdf6e3;
+  --cream-dark: #f3e9c9;
+  --green: #14532d;
+  --green-light: #166534;
+}
+
+/* Reset default spacing and set the base look */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--cream);
+  color: var(--green);
+  font-weight: bold;
+  line-height: 1.6;
+}
+
+/* Page frame: keeps the footer at the bottom even on short pages */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem;
+}
+
+/* Navbar: logo on the left, links on the right */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 2rem;
+  background-color: var(--cream-dark);
+  border-bottom: 3px solid var(--green);
+}
+
+.logo {
+  height: 50px;
+  width: 50px;
+  display: block;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--green);
+  text-decoration: none;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  text-decoration: underline;
+}
+
+/* Buttons: cream with a green outline, filled green on hover */
+button,
+.button {
+  display: inline-block;
+  padding: 0.5rem 1.2rem;
+  background-color: var(--cream);
+  color: var(--green);
+  border: 2px solid var(--green);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:hover,
+.button:hover {
+  background-color: var(--green);
+  color: var(--cream);
+}
+
+/* The sign out button in the navbar looks like a plain link */
+.nav-button,
+.nav-button:hover {
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--green);
+}
+
+.nav-button:hover {
+  text-decoration: underline;
+}
+
+/* Form fields */
+input,
+select,
+textarea {
+  padding: 0.6rem;
+  background-color: #fffdf5;
+  color: var(--green);
+  border: 2px solid var(--green);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+/* Home page: centered welcome section */
+.home {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.home h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.home-intro {
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+/* Sign in and sign up pages: centered form */
+.auth-page {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.auth-page h1 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.auth-form button {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+}
+
+/* Books page: admin form above the table of books */
+.books {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.books h1 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 500px;
+  margin: 0 auto 2rem;
+  padding: 1.5rem;
+  background-color: var(--cream-dark);
+  border: 2px solid var(--green);
+  border-radius: 8px;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.book-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.book-table th,
+.book-table td {
+  border: 2px solid var(--green);
+  padding: 0.6rem;
+  text-align: left;
+}
+
+.book-table th {
+  background-color: var(--cream-dark);
+}
+
+.book-table button {
+  margin-right: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+/* Error messages stay red so they are easy to notice */
+.error-message {
+  color: #991b1b;
+  background-color: #fee2e2;
+  padding: 0.6rem;
+  border-radius: 6px;
+}
+
+/* Footer: centered text under a green line */
+.footer {
+  text-align: center;
+  padding: 1rem;
+  background-color: var(--cream-dark);
+  border-top: 3px solid var(--green);
+}

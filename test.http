@@ -1,0 +1,113 @@
+### Sign up the admin account
+POST http://localhost:3000/api/users
+Content-Type: application/json
+
+{
+  "name": "Admin",
+  "email": "admin@example.com",
+  "password": "admin1234"
+}
+
+### Sign in as admin
+# @name adminSignin
+POST http://localhost:3000/auth/signin
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "admin1234"
+}
+
+### Admin adds a book
+# @name addBook
+POST http://localhost:3000/api/books
+Content-Type: application/json
+Authorization: Bearer {{adminSignin.response.body.token}}
+
+{
+  "title": "The Hobbit",
+  "author": "J.R.R. Tolkien",
+  "genre": "Fantasy",
+  "year": 1937
+}
+
+### Get all books
+GET http://localhost:3000/api/books
+Authorization: Bearer {{adminSignin.response.body.token}}
+
+### Get one book by id
+GET http://localhost:3000/api/books/6b15b1f6cc55b6f00a4d8988
+Authorization: Bearer {{adminSignin.response.body.token}}
+
+### Admin updates a book
+PUT http://localhost:3000/api/books/6b15b1f6cc55b6f00a4d8988
+Content-Type: application/json
+Authorization: Bearer {{adminSignin.response.body.token}}
+
+{
+  "title": "The Hobbit",
+  "author": "J.R.R. Tolkien",
+  "genre": "Fantasy",
+  "year": 1937,
+  "status": "checked out"
+}
+
+### Admin adds a temporary book (to be deleted)
+# @name tempBook
+POST http://localhost:3000/api/books
+Content-Type: application/json
+Authorization: Bearer {{adminSignin.response.body.token}}
+
+{
+  "title": "Temporary Book",
+  "author": "Test Author",
+  "genre": "Test",
+  "year": 2026
+}
+
+### Admin deletes the temporary book
+DELETE http://localhost:3000/api/books/{{tempBook.response.body._id}}
+Authorization: Bearer {{adminSignin.response.body.token}}
+
+### Sign up a regular user
+# @name userSignup
+POST http://localhost:3000/api/users
+Content-Type: application/json
+
+{
+  "name": "Regular User",
+  "email": "regular@example.com",
+  "password": "user1234"
+}
+
+### Sign in as the regular user
+# @name userSignin
+POST http://localhost:3000/auth/signin
+Content-Type: application/json
+
+{
+  "email": "regular@example.com",
+  "password": "user1234"
+}
+
+### Regular user views books (should work)
+GET http://localhost:3000/api/books
+Authorization: Bearer {{userSignin.response.body.token}}
+
+### Regular user tries to add a book (should be blocked)
+POST http://localhost:3000/api/books
+Content-Type: application/json
+Authorization: Bearer {{userSignin.response.body.token}}
+
+{
+  "title": "Should Not Be Saved",
+  "author": "Regular User",
+  "genre": "Test",
+  "year": 2026
+}
+
+### Sign out
+GET http://localhost:3000/auth/signout
+
+### Request with no token (should be refused)
+GET http://localhost:3000/api/books
